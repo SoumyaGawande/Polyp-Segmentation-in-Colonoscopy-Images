@@ -1,0 +1,20 @@
+numpy
+pandas
+scipy
+pillow
+opencv-python-headless
+scikit-learn
+scikit-image
+albumentations>=2.0
+transformers>=4.40      # SegFormer MiT encoder (nvidia/mit-b0..b2)
+pyyaml
+matplotlib
+pytest
+tqdm
+# For a DGX B200, use a matching CUDA 12.8+ build instead:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+torch
+torchvision
+streamlit>=1.50
+plotly>=5.20
+tabulate
