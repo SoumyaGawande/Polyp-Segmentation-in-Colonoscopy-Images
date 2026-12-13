@@ -1,0 +1,16 @@
+{
+  "model": "segformer",
+  "image_size": 352,
+  "seed": 43,
+  "method": "mc_dropout",
+  "split_used": "kvasir_calibration",
+  "n_images": 80,
+  "unc_scale": 0.00027590396348387003,
+  "roi_thr": 8.384891407331452e-05,
+  "accept_thr": 0.0003640144714154303,
+  "accept_target_reachable": true,
+  "flag_thr": 0.0005036574089899659,
+  "calibration_mean_dice": 0.8973412044347174,
+  "fraction_accepted_calibration": 0.975,
+  "checkpoint": "/home/labuser-AI-22/PolypGuard/outputs/adaptive_refinement_v1/training/resolution_352/segformer/seed-43/best.pt"
+}

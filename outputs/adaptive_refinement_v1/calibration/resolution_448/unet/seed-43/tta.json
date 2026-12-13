@@ -1,0 +1,16 @@
+{
+  "model": "unet",
+  "image_size": 448,
+  "seed": 43,
+  "method": "tta",
+  "split_used": "kvasir_calibration",
+  "n_images": 80,
+  "unc_scale": 0.0900159478187561,
+  "roi_thr": 0.00731027452275157,
+  "accept_thr": 0.12764950096607208,
+  "accept_target_reachable": true,
+  "flag_thr": 0.12356310188770295,
+  "calibration_mean_dice": 0.8943125320599361,
+  "fraction_accepted_calibration": 0.9625,
+  "checkpoint": "/home/labuser-AI-22/PolypGuard/outputs/adaptive_refinement_v1/training/resolution_448/unet/seed-43/best.pt"
+}

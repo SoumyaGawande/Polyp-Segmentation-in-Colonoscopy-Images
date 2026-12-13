@@ -1,0 +1,16 @@
+{
+  "model": "deeplabv3plus",
+  "image_size": 448,
+  "seed": 42,
+  "method": "tta",
+  "split_used": "kvasir_calibration",
+  "n_images": 80,
+  "unc_scale": 0.14012165367603302,
+  "roi_thr": 0.011547056958079338,
+  "accept_thr": 0.1787480264902115,
+  "accept_target_reachable": true,
+  "flag_thr": 0.19620904326438904,
+  "calibration_mean_dice": 0.8900486925413954,
+  "fraction_accepted_calibration": 0.9625,
+  "checkpoint": "/home/labuser-AI-22/PolypGuard/outputs/adaptive_refinement_v1/training/resolution_448/deeplabv3plus/seed-42/best.pt"
+}
