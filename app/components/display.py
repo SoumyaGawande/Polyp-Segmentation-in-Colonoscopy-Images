@@ -22,10 +22,15 @@ def mask_overlay(rgb: np.ndarray, mask: np.ndarray, opacity: float = 0.45) -> np
     return out
 
 
-def uncertainty_overlay(rgb: np.ndarray, uncertainty: np.ndarray, vmax: float = 0.25) -> np.ndarray:
+def uncertainty_overlay(rgb: np.ndarray, uncertainty: np.ndarray, vmax: float | None = None) -> np.ndarray:
     h, w = rgb.shape[:2]
     values = cv2.resize(uncertainty.astype(np.float32), (w, h), interpolation=cv2.INTER_LINEAR)
-    normalized = np.clip(values / max(vmax, 1e-8), 0, 1)
+    scale = float(vmax) if vmax is not None else float(np.percentile(values, 99))
+    if scale <= 1e-8:
+        scale = float(values.max())
+    if scale <= 1e-8:
+        return rgb.copy()
+    normalized = np.clip(values / scale, 0, 1)
     heat = (matplotlib.colormaps["inferno"](normalized)[..., :3] * 255).astype(np.uint8)
     alpha = (0.62 * np.sqrt(normalized))[..., None]
     return np.clip(rgb * (1 - alpha) + heat * alpha, 0, 255).astype(np.uint8)
