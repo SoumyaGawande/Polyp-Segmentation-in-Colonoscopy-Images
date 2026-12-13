@@ -1,0 +1,8 @@
+model:
+  name: segformer
+  encoder: mit-b1          # mit-b0 | mit-b1 | mit-b2
+  pretrained: true
+  p_decode_head: 0.1
+train:
+  batch_size: 16
+  optimizer: {lr: 6.0e-5, weight_decay: 1.0e-2}   # transformers prefer a lower lr

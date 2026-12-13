@@ -1,0 +1,6 @@
+mc_dropout:
+  n_passes: 20
+tta:
+  # lossless dihedral transforms (flips + 90 deg rotations). Arbitrary-angle rotations would
+  # need interpolation and cannot be inverted exactly, so they are not used.
+  transforms: [identity, hflip, vflip, hvflip, rot90, rot180, rot270]

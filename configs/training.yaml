@@ -1,0 +1,38 @@
+# Shared training settings. Per-model files (unet.yaml, ...) override only what differs.
+batch_size: 16
+num_workers: 8             # DGX B200 hosts have many CPU cores; lower with --num-workers on small machines
+epochs: 100
+
+optimizer:
+  name: adamw
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+
+scheduler:                 # stepped once per epoch
+  name: cosine
+  warmup_epochs: 3
+  min_lr: 1.0e-6
+
+loss:
+  bce_weight: 0.5
+  dice_weight: 0.5
+
+amp:                       # B200 has native bf16 -> no GradScaler needed
+  enabled: true
+  dtype: bfloat16
+
+grad_clip: 1.0
+threshold: 0.5             # probability -> binary mask
+
+early_stopping:
+  monitor: val_dice
+  mode: max
+  patience: 20
+  min_delta: 0.0005
+
+hardware:                  # NVIDIA DGX B200 (Blackwell): bf16 autocast + TF32 matmul + channels_last convs
+  tf32: true
+  channels_last: true      # faster conv kernels in bf16; only used on CUDA
+  cudnn_benchmark: false   # false = reproducible (deterministic cuDNN); true = faster but not bit-exact
+
+seeds: [42, 43, 44]        # multi-seed experiments (scripts/02_training/summarize_multiseed_results.py); 42 = the main run

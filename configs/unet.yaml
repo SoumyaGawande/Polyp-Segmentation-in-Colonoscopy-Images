@@ -1,0 +1,9 @@
+model:
+  name: unet
+  encoder: resnet34
+  pretrained: true
+  p_bottleneck: 0.2        # configs/dropout.yaml
+  p_decoder: 0.1
+train:                     # overrides of configs/training.yaml
+  batch_size: 16
+  optimizer: {lr: 1.0e-4}

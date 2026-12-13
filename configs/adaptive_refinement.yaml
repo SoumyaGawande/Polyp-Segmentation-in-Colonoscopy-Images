@@ -1,0 +1,36 @@
+# PolypGuard adaptive refinement. ROI size parameters are FRACTIONS of the image so they work for
+# Kvasir (~620x530) and CVC (384x288). Absolute uncertainty thresholds are NOT set here: they are
+# calibrated per (model, resolution, seed, method) on the reserved Kvasir calibration split only -> outputs/adaptive_refinement_v1/calibration/
+method: tta                  # uncertainty used to guide refinement: tta | mc_dropout
+
+roi:
+  min_area_frac: 0.002       # drop uncertain blobs smaller than 0.2 % of the image
+  merge_dist_frac: 0.04      # blobs closer than 4 % of max(H,W) are merged into one region
+  margin_frac: 0.30          # context margin around a region (fraction of its larger side)
+  min_margin_frac: 0.03      # ... but at least 3 % of min(H,W)
+  min_side_frac: 0.25        # crops are at least 25 % of min(H,W) wide (tiny regions get context)
+  max_rois: 3                # compute cap per image
+  square: true               # make crops square (no aspect distortion when resized to the model input)
+
+crop:
+  size: 352                  # every crop is resized to the model's input size (higher effective resolution)
+
+fusion:
+  mode: weighted             # weighted (feathered blend) | replace (direct crop replacement)
+  alpha: 0.85                # max weight of the refined prediction (centre of a crop)
+  feather_frac: 0.25         # width of the soft edge, fraction of the crop's smaller side
+
+gate:                        # Accept / Refine / Flag
+  image_score_topk: 0.05     # image-level uncertainty = mean of the top 5 % uncertainty pixels
+  accept_target_dice: 0.90   # accept threshold: largest score whose accepted images still average this Dice
+  min_accepted: 5
+  flag_quantile: 0.80        # flag if residual score after refinement exceeds this quantile of validation residuals
+
+calibration:
+  roi_quantiles: [0.90, 0.95, 0.97, 0.98, 0.99, 0.995]   # candidate ROI thresholds = quantiles of val uncertainty
+  area_penalty: 0.5          # objective = error_coverage - area_penalty * processed_area_fraction
+
+experiments:
+  second_pass_size: 544      # full-image second pass resolution (baseline, multiple of 32)
+  random_seeds: 3            # random-ROI baseline repetitions
+  improve_eps: 0.005         # |dDice| below this = "unchanged"

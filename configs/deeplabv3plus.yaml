@@ -1,0 +1,9 @@
+model:
+  name: deeplabv3plus
+  encoder: resnet50
+  pretrained: true
+  p_aspp: 0.2
+  p_decoder: 0.1
+train:
+  batch_size: 16
+  optimizer: {lr: 1.0e-4}

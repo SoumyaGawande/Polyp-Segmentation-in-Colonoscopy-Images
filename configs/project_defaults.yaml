@@ -1,0 +1,50 @@
+# PolypGuard base configuration (shared by all models and experiments)
+seed: 42
+
+image_size: 352            # divisible by 32 -> safe for U-Net, DeepLabV3+, SegFormer
+mask_threshold: 127        # masks are JPEG/anti-aliased: binarize with > threshold
+normalize:                 # ImageNet statistics (pretrained encoders)
+  mean: [0.485, 0.456, 0.406]
+  std:  [0.229, 0.224, 0.225]
+
+datasets:
+  kvasir:
+    name: kvasir_seg
+    role: development       # train / val / internal test
+    image_dir: images
+    mask_dir: masks
+  cvc:
+    name: cvc_clinicdb
+    role: external          # never used for training, tuning or calibration
+    image_dir: images
+    mask_dir: masks
+
+audit:
+  near_dup_hamming: 20      # 256-bit central-crop dHash; Hamming distance <= this => near-duplicate
+  tiny_mask_ratio: 0.005    # masks covering < 0.5% of the image are flagged as tiny
+  cross_dataset_hamming: 20
+
+split:
+  val_frac: 0.10
+  test_frac: 0.10
+  n_strata_bins: 4          # stratify by polyp size (mask foreground ratio)
+
+augmentation:               # training only; applied after resize
+  hflip_p: 0.5
+  vflip_p: 0.5
+  rot90_p: 0.5
+  affine_p: 0.5
+  rotate_deg: 30
+  scale_limit: 0.2
+  translate_frac: 0.1
+  brightness_limit: 0.2
+  contrast_limit: 0.2
+  color_p: 0.5
+  brightness_contrast_p: 0.5
+
+analysis:                   # stratified / error analysis (scripts/05_analysis_352/)
+  small_max_fg: 0.05        # polyp area < 5 % of the image  -> "small"
+  large_min_fg: 0.20        # polyp area >= 20 %             -> "large"
+  irregular_solidity: 0.85  # GT solidity (area / convex-hull area) below this -> "irregular" boundary
+  poor_dice: 0.60           # an image counts as "poorly segmented" below this Dice
+  better_margin: 0.10       # a model "performs better" if its Dice exceeds every other model's by this much
