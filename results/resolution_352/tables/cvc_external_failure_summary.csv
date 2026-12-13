@@ -1,0 +1,6 @@
+failure_type,unet,deeplabv3plus,segformer
+boundary_error,63,60,83
+false_positive,35,14,33
+missed,20,29,5
+ok,468,479,465
+partial_miss,26,30,26

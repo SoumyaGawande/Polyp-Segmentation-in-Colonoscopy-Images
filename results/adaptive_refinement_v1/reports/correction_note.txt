@@ -1,0 +1,1 @@
+Corrected flagged gated predictions to use the matching standard prediction, consistent with the Accept/Refine/Flag policy. No model inference or training was rerun. Original results remain in results/adaptive_refinement_v1/. Flagged metric cells changed: 124. Timing columns are excluded from across-seed summaries because evaluator versions differed.

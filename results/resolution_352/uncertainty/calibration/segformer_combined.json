@@ -1,0 +1,13 @@
+{
+  "model": "segformer",
+  "method": "combined",
+  "split_used": "kvasir_val",
+  "n_images": 100,
+  "unc_scale": 1.0,
+  "roi_thr": 0.1738637089729309,
+  "accept_thr": 1.4643021821975708,
+  "accept_target_reachable": true,
+  "flag_thr": Infinity,
+  "val_mean_dice": 0.9034383624838666,
+  "frac_accepted_on_val": 1.0
+}

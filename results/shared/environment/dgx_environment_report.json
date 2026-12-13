@@ -1,0 +1,55 @@
+{
+  "python": "3.12.3",
+  "torch": "2.11.0+cu128",
+  "device": "cuda",
+  "cuda": "12.8",
+  "cudnn": 91900,
+  "gpu": "NVIDIA B200",
+  "gpu_count": 1,
+  "gpu_mem_GB": 178.4,
+  "compute_capability": "10.0",
+  "bf16_supported": true,
+  "data_loading_img_per_s": 223.7,
+  "models": {
+    "unet": {
+      "pretrained": true,
+      "params_M": 24.43,
+      "amp_forward_backward": true,
+      "dropout_layers": 5,
+      "dropout_expected": 5,
+      "dropout_ok": true,
+      "max_probed_batch": 128,
+      "peak_train_mem_GB": 13.486164569854736,
+      "train_val_run": true,
+      "best_val_dice": 0.20209437675657682,
+      "checkpoint_roundtrip": true
+    },
+    "deeplabv3plus": {
+      "pretrained": true,
+      "params_M": 40.35,
+      "amp_forward_backward": true,
+      "dropout_layers": 2,
+      "dropout_expected": 2,
+      "dropout_ok": true,
+      "max_probed_batch": 128,
+      "peak_train_mem_GB": 21.29200506210327,
+      "train_val_run": true,
+      "best_val_dice": 0.2684527431265451,
+      "checkpoint_roundtrip": true
+    },
+    "segformer": {
+      "pretrained": true,
+      "params_M": 13.68,
+      "amp_forward_backward": true,
+      "dropout_layers": 1,
+      "dropout_expected": 1,
+      "dropout_ok": true,
+      "max_probed_batch": 96,
+      "peak_train_mem_GB": 17.9751877784729,
+      "train_val_run": true,
+      "best_val_dice": 0.29819219990167767,
+      "checkpoint_roundtrip": true
+    }
+  },
+  "all_ok": true
+}

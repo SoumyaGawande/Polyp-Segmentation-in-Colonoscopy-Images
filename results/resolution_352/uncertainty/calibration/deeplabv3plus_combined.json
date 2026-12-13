@@ -1,0 +1,13 @@
+{
+  "model": "deeplabv3plus",
+  "method": "combined",
+  "split_used": "kvasir_val",
+  "n_images": 100,
+  "unc_scale": 1.0,
+  "roi_thr": 0.4034079313278198,
+  "accept_thr": 1.6002845764160156,
+  "accept_target_reachable": true,
+  "flag_thr": 1.6545660495758057,
+  "val_mean_dice": 0.8936054017394781,
+  "frac_accepted_on_val": 0.97
+}

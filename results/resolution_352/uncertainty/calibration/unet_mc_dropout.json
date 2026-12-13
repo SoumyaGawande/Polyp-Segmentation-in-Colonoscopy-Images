@@ -1,0 +1,13 @@
+{
+  "model": "unet",
+  "method": "mc_dropout",
+  "split_used": "kvasir_val",
+  "n_images": 100,
+  "unc_scale": 0.012832258827984333,
+  "roi_thr": 0.003056961577385664,
+  "accept_thr": 0.015421982854604721,
+  "accept_target_reachable": true,
+  "flag_thr": Infinity,
+  "val_mean_dice": 0.9001050236821174,
+  "frac_accepted_on_val": 1.0
+}
